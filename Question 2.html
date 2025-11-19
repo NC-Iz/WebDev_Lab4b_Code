@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 4b - Question 2</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 20px;
+      }
+      h1 {
+        text-align: center;
+      }
+      button {
+        display: block;
+        margin: 20px auto;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      #results {
+        border: 1px solid #ddd;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      #results p {
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Book Details - Question 2</h1>
+
+    <button id="displayDetails">Display Book Details</button>
+
+    <div id="results"></div>
+
+    <script>
+      $(document).ready(function () {
+        $("#displayDetails").click(function () {
+          $.getJSON("books.json", function (data) {
+            // (a) The title of the first book
+            let firstBookTitle = data[0].title;
+
+            // (b) The author of the second book
+            let secondBookAuthor = data[1].author;
+
+            // (c) The genres of all books
+            let allGenres = [];
+            $.each(data, function (index, book) {
+              allGenres = allGenres.concat(book.genres);
+            });
+
+            // Display in console
+            console.log("(a) Title of first book:", firstBookTitle);
+            console.log("(b) Author of second book:", secondBookAuthor);
+            console.log("(c) Genres of all books:", allGenres);
+
+            // Display on page
+            let resultsHTML = `
+                        <h3>Results:</h3>
+                        <p><strong>(a) Title of first book:</strong> ${firstBookTitle}</p>
+                        <p><strong>(b) Author of second book:</strong> ${secondBookAuthor}</p>
+                        <p><strong>(c) Genres of all books:</strong> ${allGenres.join(
+                          ", "
+                        )}</p>
+                    `;
+
+            $("#results").html(resultsHTML);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
